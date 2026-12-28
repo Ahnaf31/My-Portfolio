@@ -1,0 +1,38 @@
+---
+import { isExternal, linkAttrs } from '../../lib/links';
+
+interface Props {
+  href: string;
+  /** Arrow after the label. Defaults to ↗ for external links and → otherwise. */
+  arrow?: '→' | '↗' | '↓';
+  class?: string;
+}
+
+const { href, arrow = isExternal(href) ? '↗' : '→', class: className } = Astro.props;
+---
+
+<a href={href} class:list={['act', className]} {...linkAttrs(href)}>
+  <span class="act__label"><slot /></span>
+  <span aria-hidden="true">{arrow}</span>
+</a>
+
+<style>
+  .act {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .act__label {
+    border-bottom: 1.5px solid var(--orange);
+  }
+
+  @media (max-width: 640px) {
+    .act {
+      gap: 6px;
+    }
+  }
+</style>

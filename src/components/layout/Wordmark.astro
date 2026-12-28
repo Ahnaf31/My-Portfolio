@@ -1,0 +1,29 @@
+---
+interface Props {
+  size?: number;
+  href?: string;
+}
+
+const { size = 30, href } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag
+  href={href}
+  class="wordmark serif"
+  style={`font-size: ${size}px`}
+  aria-label={href ? 'ahnaf. — back to top' : undefined}
+>
+  ahnaf<span class="wordmark__dot">.</span>
+</Tag>
+
+<style>
+  .wordmark {
+    line-height: 1.2;
+    color: var(--navy);
+  }
+
+  .wordmark__dot {
+    color: var(--orange);
+  }
+</style>

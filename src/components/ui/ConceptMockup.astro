@@ -1,0 +1,513 @@
+---
+/**
+ * HTML-drawn interfaces shown until real screenshots exist.
+ * Decorative: the parent BrowserFrame is aria-hidden and a visible caption says
+ * "Concept mockup, not a screenshot". Sizes are in em of the root (10 px desktop, 7.5 px mobile).
+ */
+import type { MockupKind } from '../../data/projects';
+
+interface Props {
+  kind: MockupKind;
+}
+
+const { kind } = Astro.props;
+---
+
+{
+  kind === 'digantonir' && (
+    <div class="mk mk--feat mk-dn">
+      <div class="mk-row">
+        <span class="mk-serif" style="font-size: 1.7em">DigantoNir</span>
+        <div class="mk-row mk-gap12">
+          <span class="ln mk-desk" style="width: 3.4em" />
+          <span class="ln mk-desk" style="width: 3.4em" />
+          <span class="ln mk-desk" style="width: 3.4em" />
+          <span class="mk-chip">
+            EN | <span class="bn">বাংলা</span>
+          </span>
+        </div>
+      </div>
+      <div class="mk-dn__hero">
+        <div class="mk-col mk-center" style="gap: 0.8em">
+          <span class="ln ln--dark" style="width: 92%" />
+          <span class="ln ln--dark" style="width: 70%" />
+          <span class="ln" style="width: 80%; margin-top: 0.6em" />
+          <span class="ln mk-desk" style="width: 60%" />
+        </div>
+        <div class="mk-dn__img" />
+      </div>
+      <div class="mk-dn__book">
+        <span>Check-in</span>
+        <span>Check-out</span>
+        <span class="mk-desk">Guests</span>
+        <span class="mk-dn__cta">Book</span>
+      </div>
+    </div>
+  )
+}
+
+{
+  kind === 'school' && (
+    <div class="mk mk--feat mk-sc">
+      <div class="mk-sc__side">
+        <span class="mk-serif mk-desk" style="font-size: 1.36em; color: var(--cream); margin-bottom: 0.5em">
+          School
+        </span>
+        <span class="mk-sc__nav mk-sc__nav--on">Admissions</span>
+        <span class="mk-sc__nav">Attendance</span>
+        <span class="mk-sc__nav">Fees</span>
+        <span class="mk-sc__nav">Results</span>
+      </div>
+      <div class="mk-sc__main">
+        <div class="mk-row">
+          <div class="mk-row" style="gap: 0.6em">
+            <span class="mk-pill mk-pill--dark">Admin</span>
+            <span class="mk-pill">HR</span>
+            <span class="mk-pill">Teacher</span>
+          </div>
+          <span class="mk-chip mk-desk">
+            <span class="bn">বাংলা</span> | EN
+          </span>
+        </div>
+        <div class="mk-sc__stats">
+          <div>
+            <span class="ln" style="width: 50%" />
+            <span class="ln ln--dark ln--10" style="width: 70%" />
+          </div>
+          <div>
+            <span class="ln" style="width: 50%" />
+            <span class="ln ln--dark ln--10" style="width: 55%" />
+          </div>
+          <div>
+            <span class="ln" style="width: 50%" />
+            <span class="ln ln--10" style="width: 64%; background: var(--orange)" />
+          </div>
+        </div>
+        <div class="mk-col" style="flex: 1; gap: 0.7em">
+          {[
+            ['100%', '70%', '#CFEEDD'],
+            ['80%', '60%', '#CFEEDD'],
+            ['90%', '50%', '#FFE3D6'],
+            ['70%', '65%', '#CFEEDD'],
+          ].map(([a, b, status], i) => (
+            <div class:list={['mk-sc__tr', i === 3 && 'mk-desk']}>
+              <span class="ln" style={`width: ${a}`} />
+              <span class="ln" style={`width: ${b}`} />
+              <span class="mk-sc__status" style={`background: ${status}`} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+{
+  kind === 'clinic' && (
+    <div class="mk mk--feat mk-cl">
+      <div class="mk-col" style="gap: 0.9em">
+        <span class="ln ln--dark" style="height: 1.1em; width: 55%" />
+        {[true, false, false].map((primary, i) => (
+          <div class="mk-cl__doc">
+            <span class="mk-cl__avatar" />
+            <span class="mk-col" style="gap: 0.5em">
+              <span class="ln" style={`width: ${[75, 65, 70][i]}%`} />
+              <span class="ln mk-desk" style={`width: ${[45, 40, 50][i]}%`} />
+            </span>
+            <span class:list={['mk-cl__book', primary && 'mk-cl__book--on']}>Book</span>
+          </div>
+        ))}
+      </div>
+      <div class="mk-cl__queue">
+        <span class="mk-cl__live">
+          <span class="mk-cl__livedot" />
+          Live queue
+        </span>
+        <span class="mk-serif mk-cl__num">#12</span>
+        <span class="mk-cl__note mk-desk">Your place in line</span>
+        <span class="mk-cl__bar">
+          <span />
+        </span>
+      </div>
+    </div>
+  )
+}
+
+{
+  kind === 'mgk' && (
+    <div class="mk mk--card mk-mgk">
+      <div class="mk-row">
+        <span class="mk-serif" style="font-size: 1.4em">Meine Gesunde Küche</span>
+        <span class="mk-row" style="gap: 0.8em">
+          <span class="ln mk-desk" style="width: 2.4em" />
+          <span class="ln mk-desk" style="width: 2.4em" />
+          <span class="mk-chip">DE</span>
+        </span>
+      </div>
+      <div class="mk-mgk__hero">
+        <div class="mk-col mk-center" style="gap: 0.6em">
+          <span class="ln ln--dark ln--9" style="width: 90%" />
+          <span class="ln ln--dark ln--9" style="width: 65%" />
+          <span class="ln mk-desk" style="width: 80%; margin-top: 0.3em" />
+          <span class="mk-mgk__btn" />
+        </div>
+        <div class="mk-mgk__img" />
+      </div>
+      <div class="mk-mgk__cards">
+        <span>
+          <span style="background: #DDE7D3" />
+          <span class="ln mk-desk" style="width: 80%" />
+        </span>
+        <span>
+          <span style="background: #E8E2D3" />
+          <span class="ln mk-desk" style="width: 70%" />
+        </span>
+        <span>
+          <span style="background: #DDE7D3" />
+          <span class="ln mk-desk" style="width: 85%" />
+        </span>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .mk {
+    font-size: 10px;
+    line-height: 1.2;
+    color: var(--navy);
+  }
+
+  .mk--feat {
+    aspect-ratio: 16 / 9.4;
+  }
+
+  .mk--card {
+    aspect-ratio: 16 / 10;
+  }
+
+  .mk-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mk-gap12 {
+    gap: 1.2em;
+  }
+
+  .mk-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mk-center {
+    justify-content: center;
+  }
+
+  .mk-serif {
+    font-family: var(--font-serif);
+    line-height: 1;
+  }
+
+  .mk-chip {
+    padding: 0.3em 0.8em;
+    border: 1px solid var(--navy);
+    border-radius: var(--r-pill);
+    font-size: 1em;
+  }
+
+  .mk-pill {
+    padding: 0.4em 0.9em;
+    border-radius: var(--r-pill);
+    background: var(--sand);
+  }
+
+  .mk-pill--dark {
+    background: var(--navy);
+    color: var(--cream);
+  }
+
+  .ln {
+    display: block;
+    height: 0.7em;
+    border-radius: 0.4em;
+    background: #dedcd5;
+  }
+
+  .ln--dark {
+    height: 1.2em;
+    background: var(--navy);
+  }
+
+  .ln--10 {
+    height: 1em;
+  }
+
+  .ln--9 {
+    height: 0.9em;
+  }
+
+  /* DigantoNir */
+  .mk-dn {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4em;
+    padding: 1.6em 1.8em 1.8em;
+  }
+
+  .mk-dn__hero {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 1.4em;
+  }
+
+  .mk-dn__img {
+    border-radius: 0.8em;
+    background: linear-gradient(135deg, #3a4466, #1e2235);
+  }
+
+  .mk-dn__book {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: 0.8em;
+    padding: 0.8em;
+    border-radius: 1em;
+    background: var(--cream);
+    color: var(--ink-3);
+  }
+
+  .mk-dn__book span {
+    padding: 0.7em 0.9em;
+    border-radius: 0.6em;
+    background: #fff;
+  }
+
+  .mk-dn__book .mk-dn__cta {
+    padding: 0.7em 1.4em;
+    background: var(--orange);
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* School */
+  .mk-sc {
+    display: grid;
+    grid-template-columns: 12em minmax(0, 1fr);
+  }
+
+  .mk-sc__side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    padding: 1.4em 1.2em;
+    background: var(--navy-2);
+    font-size: 1.1em;
+    color: var(--on-navy);
+  }
+
+  .mk-sc__nav {
+    padding: 0.55em 0.7em;
+  }
+
+  .mk-sc__nav--on {
+    border-radius: 0.55em;
+    background: var(--orange);
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .mk-sc__main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2em;
+    padding: 1.4em 1.6em;
+    color: var(--ink-3);
+  }
+
+  .mk-sc__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8em;
+  }
+
+  .mk-sc__stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    height: 4.4em;
+    padding: 0.8em;
+    border-radius: 0.8em;
+    background: var(--cream);
+  }
+
+  .mk-sc__tr {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 0.8fr;
+    align-items: center;
+    gap: 1em;
+  }
+
+  .mk-sc__status {
+    height: 1.2em;
+    border-radius: 0.6em;
+  }
+
+  /* Clinic */
+  .mk-cl {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 1.4em;
+    padding: 1.6em 1.8em;
+  }
+
+  .mk-cl__doc {
+    display: grid;
+    grid-template-columns: 3em minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1em;
+    padding: 0.9em;
+    border-radius: 0.9em;
+    background: var(--cream);
+  }
+
+  .mk-cl__avatar {
+    width: 3em;
+    height: 3em;
+    border-radius: 50%;
+    background: #d5d9e6;
+  }
+
+  .mk-cl__book {
+    padding: 0.5em 1em;
+    border: 1px solid var(--navy);
+    border-radius: var(--r-pill);
+  }
+
+  .mk-cl__book--on {
+    border-color: var(--orange);
+    background: var(--orange);
+    font-weight: 600;
+  }
+
+  .mk-cl__queue {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.4em;
+    border-radius: 1.2em;
+    background: var(--navy);
+    color: var(--cream);
+  }
+
+  .mk-cl__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+
+  .mk-cl__livedot {
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  .mk-cl__num {
+    font-size: 5.2em;
+  }
+
+  .mk-cl__note {
+    color: var(--on-navy-2);
+  }
+
+  .mk-cl__bar {
+    height: 0.6em;
+    border-radius: 0.3em;
+    background: rgba(245, 243, 238, 0.18);
+  }
+
+  .mk-cl__bar span {
+    display: block;
+    width: 70%;
+    height: 100%;
+    border-radius: 0.3em;
+    background: var(--orange);
+  }
+
+  /* Meine Gesunde Küche */
+  .mk-mgk {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9em;
+    padding: 1.2em 1.4em;
+  }
+
+  .mk-mgk__hero {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1em;
+    padding: 1em;
+    border-radius: 0.8em;
+    background: #eef2e8;
+  }
+
+  .mk-mgk__btn {
+    width: 4.6em;
+    height: 1.4em;
+    margin-top: 0.4em;
+    border-radius: var(--r-pill);
+    background: var(--navy);
+  }
+
+  .mk-mgk__img {
+    border-radius: 0.6em;
+    background: linear-gradient(135deg, #cfe0c3, #9fbc8c);
+  }
+
+  .mk-mgk__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8em;
+  }
+
+  .mk-mgk__cards > span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+  }
+
+  .mk-mgk__cards > span > span:first-child {
+    height: 2.6em;
+    border-radius: 0.5em;
+  }
+
+  @media (max-width: 640px) {
+    .mk {
+      font-size: 7.5px;
+    }
+
+    .mk--feat {
+      aspect-ratio: auto;
+      height: 168px;
+    }
+
+    .mk--card {
+      aspect-ratio: 16 / 9;
+    }
+
+    .mk-desk {
+      display: none !important;
+    }
+
+    .mk-sc {
+      grid-template-columns: 82px minmax(0, 1fr);
+    }
+
+    .mk-dn__book {
+      grid-template-columns: 1fr 1fr auto;
+    }
+  }
+</style>

@@ -1,0 +1,119 @@
+---
+import Icon from '../ui/Icon.astro';
+import { linkAttrs } from '../../lib/links';
+
+interface Props {
+  href: string;
+  icon: 'email' | 'whatsapp';
+  value: string;
+  variant?: 'default' | 'whatsapp';
+}
+
+const { href, icon, value, variant = 'default' } = Astro.props;
+---
+
+<a href={href} class:list={['pc', `pc--${variant}`]} {...linkAttrs(href)}>
+  <span class="pc__icon"><Icon name={icon} size={22} /></span>
+  <span class="pc__text">
+    <span class="pc__label"><slot /></span>
+    <span class="pc__value">{value}</span>
+  </span>
+  <span class="pc__go only-desktop" aria-hidden="true">↗</span>
+</a>
+
+<style>
+  .pc {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 24px;
+    border-radius: var(--r-card);
+    background: var(--surface);
+    border: 1px solid rgba(30, 34, 53, 0.16);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .pc:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-contact);
+  }
+
+  .pc--whatsapp {
+    background: var(--green-tint);
+    border-color: rgba(31, 169, 113, 0.4);
+  }
+
+  .pc__icon {
+    display: flex;
+    width: 52px;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid rgba(30, 34, 53, 0.16);
+  }
+
+  .pc--whatsapp .pc__icon {
+    color: var(--green-text);
+  }
+
+  .pc__label {
+    display: block;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+
+  .pc__value {
+    display: block;
+    margin-top: 2px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .pc__go {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid var(--navy);
+    font-size: 16px;
+  }
+
+  @media (hover: none) {
+    .pc:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pc {
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 14px;
+      padding: 16px 18px;
+    }
+
+    .pc__icon {
+      width: 44px;
+      height: 44px;
+    }
+
+    .pc__label {
+      font-size: 13px;
+    }
+
+    .pc__value {
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+  }
+</style>

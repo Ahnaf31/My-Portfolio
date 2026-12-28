@@ -1,0 +1,117 @@
+---
+/** Mobile service item: native details/summary, so it works with keyboard and screen readers. */
+import Icon from '../ui/Icon.astro';
+import type { Service } from '../../data/content';
+
+interface Props {
+  service: Service;
+  index: number;
+  open?: boolean;
+}
+
+const { service, index, open = false } = Astro.props;
+const number = String(index + 1).padStart(2, '0');
+---
+
+<details class="sv" open={open}>
+  <summary>
+    <span class="sv__n" aria-hidden="true">{number}</span>
+    <h3 class="sv__t serif">{service.title}</h3>
+    <span class="sv__x" aria-hidden="true"><Icon name="plus" size={14} strokeWidth={2.4} /></span>
+  </summary>
+  <div class="sv__body">
+    <p>{service.description.short ?? service.description.full}</p>
+    <p class="sv__for"><span class="lab sv__for-label">Good for · </span>{service.goodFor}</p>
+  </div>
+</details>
+
+<style>
+  .sv {
+    overflow: hidden;
+    border-radius: var(--r-card);
+    background: var(--surface);
+    border: 1px solid var(--border-1);
+  }
+
+  .sv[open] {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--cream);
+  }
+
+  summary {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) 32px;
+    align-items: center;
+    gap: 10px;
+    min-height: 64px;
+    padding: 10px 14px 10px 16px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline-offset: -3px;
+    border-radius: var(--r-card);
+  }
+
+  .sv__n {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .sv[open] .sv__n {
+    color: var(--orange-on-navy);
+  }
+
+  .sv__t {
+    font-size: 25px;
+    line-height: 1.05;
+  }
+
+  .sv__x {
+    display: flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    transition: transform 0.2s ease;
+  }
+
+  .sv[open] .sv__x {
+    transform: rotate(45deg);
+  }
+
+  .sv__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 16px 18px 52px;
+  }
+
+  .sv__body p {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--on-navy);
+  }
+
+  .sv__body .sv__for {
+    padding: 10px 12px;
+    border-radius: var(--r-inner);
+    background: rgba(245, 243, 238, 0.08);
+    font-size: 14px;
+    color: var(--cream);
+  }
+
+  .sv__for-label {
+    font-size: 11px;
+    color: var(--on-navy-2);
+  }
+</style>

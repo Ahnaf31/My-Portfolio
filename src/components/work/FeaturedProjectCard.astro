@@ -1,0 +1,237 @@
+---
+import BrowserFrame from '../ui/BrowserFrame.astro';
+import Button from '../ui/Button.astro';
+import ConceptMockup from '../ui/ConceptMockup.astro';
+import Tag from '../ui/Tag.astro';
+import TextAction from '../ui/TextAction.astro';
+import { isExternal } from '../../lib/links';
+import type { Action, FeaturedProject } from '../../data/projects';
+
+interface Props {
+  project: FeaturedProject;
+}
+
+const { project } = Astro.props;
+const { primary, secondary } = project;
+
+const arrow = (a: Action) => (isExternal(a.href) ? '↗' : '→');
+---
+
+<article class:list={['feat lift', project.mirrored && 'feat--mirrored']}>
+  <div class="feat__shot">
+    <BrowserFrame url={project.frameUrl} decorative>
+      <ConceptMockup kind={project.mockup} />
+    </BrowserFrame>
+    <p class="feat__cap mono">Concept mockup, not a screenshot</p>
+  </div>
+
+  <div class="feat__body">
+    <div class="feat__tags">
+      {
+        project.tags.map((t) => (
+          <Tag variant={t.accent ? 'accent' : 'neutral'}>
+            {t.short ? (
+              <>
+                <span class="only-desktop">{t.label}</span>
+                <span class="only-mobile">{t.short}</span>
+              </>
+            ) : (
+              t.label
+            )}
+          </Tag>
+        ))
+      }
+    </div>
+    <h3 class="feat__title serif">{project.name}</h3>
+    <p class="feat__desc">{project.description}</p>
+    <dl class="feat__facts">
+      {
+        project.facts.map((f) => (
+          <>
+            <dt>{f.label}</dt>
+            <dd class:list={[f.mono && 'mono feat__mono']}>
+              {f.short ? (
+                <>
+                  <span class="only-desktop">{f.value}</span>
+                  <span class="only-mobile">{f.short}</span>
+                </>
+              ) : (
+                f.value
+              )}
+            </dd>
+          </>
+        ))
+      }
+    </dl>
+    <div class="feat__actions">
+      <Button href={primary.href} variant="outline" size="small">
+        {primary.label} <span aria-hidden="true">{arrow(primary)}</span>
+      </Button>
+      <TextAction href={secondary.href}>
+        {
+          secondary.short ? (
+            <>
+              <span class="only-desktop">{secondary.label}</span>
+              <span class="only-mobile">{secondary.short}</span>
+            </>
+          ) : (
+            secondary.label
+          )
+        }
+      </TextAction>
+    </div>
+  </div>
+</article>
+
+<style>
+  .feat {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    overflow: hidden;
+    border-radius: var(--r-xl);
+    background: var(--surface);
+    border: 1px solid var(--border-1);
+  }
+
+  .feat--mirrored .feat__shot {
+    order: 2;
+  }
+
+  .feat__shot {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding: 44px 44px 24px;
+    background: var(--navy);
+  }
+
+  .feat__cap {
+    font-size: 12px;
+    color: var(--on-navy-2);
+  }
+
+  .feat__body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 40px;
+  }
+
+  .feat__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .feat__title {
+    font-size: 48px;
+    line-height: 1;
+  }
+
+  .feat__desc {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .feat__facts {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 10px 16px;
+  }
+
+  .feat__facts dt {
+    padding-top: 3px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .feat__facts dd {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-dd);
+  }
+
+  .feat__facts .feat__mono {
+    font-size: 13px;
+  }
+
+  .feat__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 24px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  @media (max-width: 1000px) {
+    .feat {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feat--mirrored .feat__shot {
+      order: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .feat {
+      border-radius: var(--r-card);
+    }
+
+    .feat__shot {
+      gap: 10px;
+      padding: 22px 20px 14px;
+    }
+
+    .feat__cap {
+      font-size: 11px;
+    }
+
+    .feat__body {
+      gap: 12px;
+      padding: 22px 20px 18px;
+    }
+
+    .feat__tags {
+      gap: 6px;
+    }
+
+    .feat__title {
+      font-size: 38px;
+    }
+
+    .feat__desc {
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .feat__facts {
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 8px 12px;
+    }
+
+    .feat__facts dt {
+      padding-top: 2px;
+      font-size: 11px;
+    }
+
+    .feat__facts dd {
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .feat__facts .feat__mono {
+      font-size: 12px;
+    }
+
+    .feat__actions {
+      gap: 8px 20px;
+      margin-top: 0;
+      padding-top: 4px;
+    }
+  }
+</style>

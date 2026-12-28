@@ -1,0 +1,108 @@
+---
+import Wordmark from './Wordmark.astro';
+import { linkAttrs } from '../../lib/links';
+import { links, person } from '../../data/site';
+
+const footerLinks = [
+  { label: 'Email', href: links.email },
+  { label: 'WhatsApp', href: links.whatsapp },
+  { label: 'LinkedIn', href: links.linkedin },
+  { label: 'GitHub', href: links.github },
+  { label: 'CV', href: links.cv, download: true },
+];
+---
+
+<footer class="ft">
+  <span class="ft__brand">
+    <Wordmark size={22} />
+    <span>{person.name} · {person.shortRole}</span>
+  </span>
+  <nav class="ft__nav" aria-label="Footer">
+    {
+      footerLinks.map((l) => (
+        <a href={l.href} {...linkAttrs(l.href)} download={l.download || undefined}>
+          {l.label}
+        </a>
+      ))
+    }
+  </nav>
+  <span class="ft__meta">
+    <span class="ft__loc">{person.location} · working worldwide</span>
+    <span class="ft__sep" aria-hidden="true"> · </span>
+    <span class="ft__copy">© 2026</span>
+  </span>
+</footer>
+
+<style>
+  .ft {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 88px;
+    padding: 24px 0 40px;
+    border-top: 1px solid rgba(30, 34, 53, 0.2);
+    font-size: 14px;
+    color: var(--ink-3);
+  }
+
+  .ft__brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .ft__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+  }
+
+  .ft__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (max-width: 640px) {
+    .ft {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      gap: 4px;
+      margin-top: 40px;
+      padding: 20px 0 28px;
+      font-size: 13px;
+    }
+
+    .ft__brand {
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ft__meta {
+      display: contents;
+    }
+
+    .ft__sep {
+      display: none;
+    }
+
+    .ft__loc {
+      order: 1;
+    }
+
+    .ft__nav {
+      order: 2;
+      gap: 0 18px;
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .ft__copy {
+      order: 3;
+    }
+  }
+</style>

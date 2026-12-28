@@ -1,0 +1,24 @@
+---
+/**
+ * Renders text that has a shorter version for screens 640 px and narrower.
+ * The hidden version uses display: none, so screen readers only meet one of them.
+ */
+import type { Copy } from '../../data/content';
+
+interface Props {
+  text: Copy;
+}
+
+const { text } = Astro.props;
+---
+
+{
+  text.short ? (
+    <>
+      <span class="only-desktop">{text.full}</span>
+      <span class="only-mobile">{text.short}</span>
+    </>
+  ) : (
+    text.full
+  )
+}

@@ -1,0 +1,45 @@
+---
+interface Props {
+  /** bare = dot and text only, as beside the portrait on mobile */
+  bare?: boolean;
+  class?: string;
+}
+
+const { bare = false, class: className } = Astro.props;
+---
+
+<span class:list={['avail', bare && 'avail--bare', className]}>
+  <span class="avail__dot" aria-hidden="true"></span>Available for new projects
+</span>
+
+<style>
+  .avail {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    padding: 0 16px;
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    border: 1px solid var(--border-2);
+    font-size: 14px;
+  }
+
+  .avail--bare {
+    gap: 8px;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--ink-2);
+  }
+
+  .avail__dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 4px rgba(31, 169, 113, 0.18);
+  }
+</style>

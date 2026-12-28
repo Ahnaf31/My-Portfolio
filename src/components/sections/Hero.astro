@@ -1,0 +1,327 @@
+---
+import { Picture } from 'astro:assets';
+import portrait from '../../assets/images/ahnaf-portrait.png';
+import AvailabilityPill from '../ui/AvailabilityPill.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import LocationPill from '../ui/LocationPill.astro';
+import { links, offers, person } from '../../data/site';
+
+const portraitAlt = `Portrait of ${person.name}`;
+---
+
+<section class="hero" aria-labelledby="hero-name">
+  <div class="hero__top">
+    <p class="hero__role">{person.role}</p>
+    <AvailabilityPill class="only-desktop" />
+  </div>
+
+  <!-- aria-label keeps the pill and clock inside the h1 out of the accessible name -->
+  <h1 id="hero-name" class="hero__name serif" aria-label={person.name}>
+    Ahnaf Shikder{' '}<br class="only-desktop" />
+    <span class="hero__line">
+      Arnob
+      <span class="hero__inline only-desktop">
+        <Picture
+          src={portrait}
+          alt=""
+          formats={['avif', 'webp']}
+          widths={[150, 300]}
+          sizes="150px"
+          class="hero__portrait"
+          loading="eager"
+        />
+        <LocationPill withClock />
+      </span>
+    </span>
+  </h1>
+
+  <div class="hero__meta only-mobile">
+    <Picture
+      src={portrait}
+      alt={portraitAlt}
+      formats={['avif', 'webp']}
+      widths={[100, 200, 300]}
+      sizes="88px"
+      class="hero__portrait hero__portrait--m"
+      loading="eager"
+    />
+    <div class="hero__meta-text">
+      <LocationPill />
+      <AvailabilityPill bare />
+    </div>
+  </div>
+
+  <div class="hero__grid">
+    <div class="hero__main">
+      <p class="hero__lede">
+        I build custom software, websites and online stores that help businesses run smoothly and sell more — from
+        school, clinic and hotel systems in Bangladesh to Shopify stores for brands in the US, UK and Europe.
+      </p>
+      <div class="hero__ctas">
+        <Button href="#contact">
+          Start a project
+          <Icon name="arrow-right" size={16} strokeWidth={2} />
+        </Button>
+        <Button href="#work" variant="outline">See my work</Button>
+        <Button href={links.whatsapp} variant="plain" class="only-desktop">
+          <Icon name="whatsapp" size={18} strokeWidth={2} color="var(--green)" />
+          Message on WhatsApp
+        </Button>
+      </div>
+      <p class="hero__chat only-mobile">
+        Prefer chat? <a href={links.whatsapp} target="_blank" rel="noopener">WhatsApp me</a> in{' '}
+        <span class="bn" lang="bn">বাংলা</span> or English.
+      </p>
+    </div>
+
+    <div class="hero__card">
+      <p class="lab hero__card-title">What I build</p>
+      <ul class="hero__offers">
+        {offers.map((o) => <li>{o}</li>)}
+      </ul>
+      <p class="hero__card-foot">
+        Founder, <a href={links.madeshipped} target="_blank" rel="noopener">Madeshipped</a> · Co-founder,{' '}
+        <a href={links.scopioe} target="_blank" rel="noopener">Scopioe</a> · Support in English and{' '}
+        <span class="bn" lang="bn">বাংলা</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: 36px;
+  }
+
+  .hero__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 18px;
+  }
+
+  .hero__role {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  .hero__name {
+    font-size: clamp(76px, 12.4vw, 172px);
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+  }
+
+  .hero__line {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.1em 0.18em;
+    vertical-align: top;
+  }
+
+  .hero__inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.18em;
+  }
+
+  .hero__inline :global(.hero__portrait) {
+    width: 0.86em;
+    height: 0.86em;
+  }
+
+  :global(.hero__portrait) {
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--navy);
+    background: var(--sand);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 56px;
+    margin-top: 48px;
+  }
+
+  .hero__main {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .hero__lede {
+    max-width: 660px;
+    font-size: 27px;
+    line-height: 1.35;
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero__card {
+    padding: 26px 28px;
+    border-radius: var(--r-card);
+    background: var(--surface);
+    border: 1px solid var(--border-1);
+  }
+
+  .hero__card-title {
+    margin-bottom: 14px;
+  }
+
+  .hero__offers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .hero__offers li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .hero__offers li::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--orange);
+    transform: translateY(-2px);
+  }
+
+  .hero__card-foot {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(30, 34, 53, 0.12);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .hero__card-foot a {
+    border-bottom: 1px solid var(--navy);
+  }
+
+  @media (max-width: 1000px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: 28px;
+    }
+
+    .hero__top {
+      margin-bottom: 14px;
+    }
+
+    .hero__role {
+      font-size: 15px;
+    }
+
+    .hero__name {
+      font-size: 62px;
+      line-height: 0.9;
+    }
+
+    .hero__line {
+      display: inline;
+    }
+
+    .hero__meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .hero__meta :global(.hero__portrait--m) {
+      width: 88px;
+      height: 88px;
+      border-width: 2.5px;
+    }
+
+    .hero__meta-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .hero__grid {
+      gap: 24px;
+      margin-top: 22px;
+    }
+
+    .hero__main {
+      gap: 24px;
+    }
+
+    .hero__lede {
+      font-size: 20px;
+      line-height: 1.4;
+    }
+
+    .hero__ctas {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero__chat {
+      margin-top: -12px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    .hero__chat a {
+      border-bottom: 1.5px solid var(--green);
+      font-weight: 600;
+    }
+
+    .hero__card {
+      padding: 20px;
+    }
+
+    .hero__card-title {
+      margin-bottom: 12px;
+    }
+
+    .hero__offers {
+      gap: 10px 14px;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .hero__offers li {
+      gap: 8px;
+    }
+
+    .hero__offers li::before {
+      width: 6px;
+      height: 6px;
+    }
+
+    .hero__card-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      font-size: 13px;
+    }
+  }
+</style>

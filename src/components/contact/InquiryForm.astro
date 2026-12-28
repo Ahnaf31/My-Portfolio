@@ -1,0 +1,464 @@
+---
+/**
+ * Inquiry form. Validation follows the handoff doc: check on submit, then live on each field the
+ * user corrects; focus the first invalid field; errors linked with aria-describedby.
+ *
+ * Delivery is still an open decision. Set PUBLIC_FORM_ENDPOINT (e.g. a Formspree or Netlify Forms
+ * URL, or your own serverless function) to POST the form there. Without it, sending opens the
+ * visitor's email app with the inquiry filled in, so the button is never dead.
+ * The sending, success and error states still need a design; the status line below is a placeholder.
+ */
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import { inquiryTypes, startOptions } from '../../data/content';
+import { links, person } from '../../data/site';
+
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+---
+
+<form
+  id="inquiry"
+  class="form"
+  aria-labelledby="form-h"
+  novalidate
+  data-inquiry-form
+  data-endpoint={endpoint}
+  data-mailto={person.email}
+  method="post"
+  action={endpoint || `mailto:${person.email}`}
+  enctype={endpoint ? undefined : 'text/plain'}
+>
+  <div>
+    <h3 id="form-h" class="form__title serif">Tell me about your project</h3>
+    <p class="form__intro">
+      <span class="only-desktop">Takes about two minutes. I usually reply within one working day, by email or WhatsApp.</span>
+      <span class="only-mobile">About two minutes. I usually reply within one working day.</span>
+    </p>
+  </div>
+
+  <div class="form__pair">
+    <div class="field">
+      <label for="f-name">Your name<span class="req">Required</span></label>
+      <input id="f-name" name="name" class="inp" type="text" autocomplete="name" required />
+      <p id="f-name-err" class="field__error" hidden>Please enter your name.</p>
+    </div>
+    <div class="field">
+      <label for="f-contact">Email or WhatsApp number<span class="req">Required</span></label>
+      <input
+        id="f-contact"
+        name="contact"
+        class="inp"
+        type="text"
+        autocomplete="email"
+        inputmode="email"
+        required
+        aria-describedby="f-contact-h"
+        placeholder="you@company.com or +880 …"
+      />
+      <p id="f-contact-h" class="hint">I’ll reply on whichever you give me.</p>
+      <p id="f-contact-err" class="field__error" hidden>
+        Enter an email address, or a phone number with 7 to 15 digits.
+      </p>
+    </div>
+  </div>
+
+  <fieldset class="field form__fieldset">
+    <legend>What do you need?</legend>
+    <div class="form__chips">
+      {
+        inquiryTypes.map((t, i) => (
+          <label class="pick">
+            <input type="radio" name="need" value={t} checked={i === 0} required />
+            <span>{t}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div class="field">
+    <label for="f-when">When do you want to start?</label>
+    <select id="f-when" name="start" class="inp sel">
+      {startOptions.map((o) => <option>{o}</option>)}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="f-msg">A few lines about the project<span class="req">Required</span></label>
+    <textarea
+      id="f-msg"
+      name="message"
+      class="inp form__msg"
+      rows="4"
+      required
+      placeholder="What does your business do, and what should the website, store or system do for it?"
+    ></textarea>
+    <p id="f-msg-err" class="field__error" hidden>Please write a few lines about the project.</p>
+  </div>
+
+  <!-- Spam trap: hidden from people, filled in by bots -->
+  <div class="form__trap" aria-hidden="true">
+    <label for="f-website">Leave this empty</label>
+    <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="form__foot">
+    <Button type="submit" class="form__submit">
+      Send inquiry
+      <Icon name="arrow-right" size={16} strokeWidth={2} class="only-desktop" />
+    </Button>
+    <span class="form__talk only-desktop">
+      Prefer to talk? <a href={links.whatsapp} target="_blank" rel="noopener">WhatsApp me</a>
+    </span>
+    <p class="hint form__privacy">Your details are only used to reply to you.</p>
+    <p class="form__status" role="status" data-form-status></p>
+  </div>
+</form>
+
+<script>
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // 7–15 digits with an optional leading +; spaces and dashes allowed
+  const isPhone = (v: string) => /^\+?[\d\s-]+$/.test(v) && /^\+?\d{7,15}$/.test(v.replace(/[\s-]/g, ''));
+
+  type Rule = { input: HTMLInputElement | HTMLTextAreaElement; error: HTMLElement; valid: () => boolean };
+
+  document.querySelectorAll<HTMLFormElement>('[data-inquiry-form]').forEach((form) => {
+    const get = <T extends HTMLElement>(sel: string) => form.querySelector<T>(sel)!;
+    const status = get<HTMLElement>('[data-form-status]');
+    const name = get<HTMLInputElement>('[name="name"]');
+    const contact = get<HTMLInputElement>('[name="contact"]');
+    const message = get<HTMLTextAreaElement>('[name="message"]');
+
+    const rules: Rule[] = [
+      { input: name, error: get('#f-name-err'), valid: () => name.value.trim() !== '' },
+      {
+        input: contact,
+        error: get('#f-contact-err'),
+        valid: () => {
+          const v = contact.value.trim();
+          return EMAIL.test(v) || isPhone(v);
+        },
+      },
+      { input: message, error: get('#f-msg-err'), valid: () => message.value.trim() !== '' },
+    ];
+
+    let submitted = false;
+
+    const show = (rule: Rule, ok: boolean) => {
+      const base = (rule.input.dataset.describedby ??= rule.input.getAttribute('aria-describedby') ?? '');
+      rule.error.hidden = ok;
+      rule.input.setAttribute('aria-invalid', String(!ok));
+      const ids = ok ? base : `${base} ${rule.error.id}`.trim();
+      if (ids) rule.input.setAttribute('aria-describedby', ids);
+      else rule.input.removeAttribute('aria-describedby');
+    };
+
+    rules.forEach((rule) => {
+      rule.input.addEventListener('input', () => {
+        if (submitted) show(rule, rule.valid());
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      submitted = true;
+      status.textContent = '';
+
+      const invalid = rules.filter((rule) => {
+        const ok = rule.valid();
+        show(rule, ok);
+        return !ok;
+      });
+      if (invalid.length) {
+        invalid[0].input.focus();
+        return;
+      }
+
+      const data = new FormData(form);
+      // Bots fill the hidden field: pretend it worked and send nothing
+      if (String(data.get('website') ?? '').trim() !== '') {
+        form.reset();
+        status.textContent = 'Thanks — your inquiry was sent.';
+        return;
+      }
+      data.delete('website');
+
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        const body = [
+          `Name: ${data.get('name')}`,
+          `Reply to: ${data.get('contact')}`,
+          `Needs: ${data.get('need')}`,
+          `Start: ${data.get('start')}`,
+          '',
+          String(data.get('message')),
+        ].join('\n');
+        const subject = `Project inquiry: ${data.get('need')}`;
+        window.location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        status.textContent = 'Your email app should open with the inquiry filled in. Press send there.';
+        return;
+      }
+
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const response = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error(String(response.status));
+        form.reset();
+        submitted = false;
+        status.textContent = 'Thanks — your inquiry was sent. I usually reply within one working day.';
+      } catch {
+        status.textContent = 'Sorry, it didn’t send. Please try again, or message me on WhatsApp.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 40px;
+    border-radius: var(--r-xl);
+    background: var(--surface);
+    border: 1px solid rgba(30, 34, 53, 0.16);
+    box-shadow: var(--shadow-form);
+  }
+
+  .form__title {
+    margin-bottom: 6px;
+    font-size: 36px;
+    line-height: 1;
+  }
+
+  .form__intro {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+
+  .form__pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    align-items: start;
+    gap: 20px 16px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .field label,
+  .field legend {
+    padding: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .form__fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .form__fieldset legend {
+    margin-bottom: 10px;
+  }
+
+  .req {
+    margin-left: 6px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+
+  .hint {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink-3);
+  }
+
+  .field__error {
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--orange-text);
+  }
+
+  .inp {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: var(--r-input);
+    border: 1.5px solid var(--border-input);
+    background: var(--input-bg);
+    font: 16px var(--font-sans);
+    color: var(--navy);
+  }
+
+  .inp::placeholder {
+    color: var(--placeholder);
+  }
+
+  .inp:focus {
+    outline: 3px solid var(--orange);
+    outline-offset: 2px;
+  }
+
+  .inp[aria-invalid='true'] {
+    border-color: var(--orange-text);
+  }
+
+  .sel {
+    appearance: none;
+    padding-right: 44px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231E2235' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    cursor: pointer;
+  }
+
+  .form__msg {
+    min-height: 128px;
+    padding: 12px 14px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .form__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pick {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .pick input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .pick span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--r-pill);
+    border: 1.5px solid var(--border-input);
+    background: var(--input-bg);
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .pick input:checked + span {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--cream);
+  }
+
+  .pick input:focus-visible + span {
+    outline: 3px solid var(--orange);
+    outline-offset: 2px;
+  }
+
+  .form__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(30, 34, 53, 0.12);
+  }
+
+  .form__talk {
+    font-size: 14px;
+    color: var(--ink-3);
+  }
+
+  .form__talk a {
+    border-bottom: 1px solid var(--navy);
+    color: var(--navy);
+  }
+
+  .form__privacy,
+  .form__status {
+    flex-basis: 100%;
+  }
+
+  .form__status {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--navy);
+  }
+
+  .form__status:empty {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .form {
+      gap: 20px;
+      margin-top: 28px;
+      padding: 24px 18px;
+      border-radius: var(--r-card);
+      box-shadow: none;
+    }
+
+    .form__title {
+      margin-bottom: 4px;
+      font-size: 30px;
+    }
+
+    .form__intro {
+      font-size: 14px;
+    }
+
+    .form__pair {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .pick span {
+      padding: 0 14px;
+    }
+
+    .form__foot {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding-top: 18px;
+    }
+
+    .form__foot :global(.form__submit) {
+      display: flex;
+      width: 100%;
+    }
+
+    .form__privacy,
+    .form__status {
+      text-align: center;
+    }
+  }
+</style>

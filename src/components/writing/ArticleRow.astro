@@ -1,0 +1,87 @@
+---
+import Icon from '../ui/Icon.astro';
+import type { Article } from '../../data/content';
+
+interface Props {
+  article: Article;
+}
+
+const { article: a } = Astro.props;
+---
+
+<li class="ar">
+  <a href={a.href} class="ar__link">
+    <span class="ar__text">
+      <span class="ar__meta mono">
+        <time datetime={a.isoDate}>{a.date}</time> · {a.readTime} read<span class="only-desktop"> · {a.topic}</span>
+      </span>
+      <span class="ar__title serif">{a.title}</span>
+    </span>
+    <span class="ar__go only-desktop" aria-hidden="true"><Icon name="arrow-up-right" size={16} strokeWidth={2} /></span>
+  </a>
+</li>
+
+<style>
+  .ar {
+    border-bottom: 1px solid var(--border-2);
+  }
+
+  .ar__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 0;
+  }
+
+  .ar__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ar__meta {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .ar__title {
+    font-size: 30px;
+    line-height: 1.12;
+  }
+
+  .ar__go {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid var(--navy);
+    transition: background-color 0.2s ease;
+  }
+
+  .ar__link:hover .ar__go {
+    background: var(--surface);
+  }
+
+  @media (max-width: 640px) {
+    .ar__link {
+      display: block;
+      padding: 16px 0;
+    }
+
+    .ar__text {
+      gap: 6px;
+    }
+
+    .ar__meta {
+      font-size: 11px;
+    }
+
+    .ar__title {
+      font-size: 24px;
+      line-height: 1.15;
+    }
+  }
+</style>

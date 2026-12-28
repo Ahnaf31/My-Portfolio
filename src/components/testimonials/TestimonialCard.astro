@@ -1,0 +1,82 @@
+---
+interface Props {
+  quote: string;
+  name: string;
+  role: string;
+  company?: string;
+  /** large = navy lead quote, small = light card */
+  size?: 'large' | 'small';
+}
+
+const { quote, name, role, company, size = 'small' } = Astro.props;
+---
+
+<figure class:list={['tc', `tc--${size}`]}>
+  {size === 'large' && <span class="tc__mark serif" aria-hidden="true">“</span>}
+  <blockquote class="tc__quote">
+    <p>{quote}</p>
+  </blockquote>
+  <figcaption class="tc__by">
+    <span class="tc__name">{name}</span>
+    <span class="tc__role">{company ? `${role}, ${company}` : role}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .tc {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0;
+    padding: 32px;
+    border-radius: var(--r-xl);
+    background: var(--surface);
+    border: 1px solid var(--border-1);
+  }
+
+  .tc--large {
+    gap: 24px;
+    padding: 36px;
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--cream);
+  }
+
+  .tc__mark {
+    font-size: 96px;
+    line-height: 0.5;
+    color: var(--orange);
+  }
+
+  .tc__quote {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .tc--large .tc__quote {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  .tc__by {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tc__name {
+    font-weight: 600;
+  }
+
+  .tc__role {
+    font-size: 14px;
+    color: var(--ink-3);
+  }
+
+  .tc--large .tc__role {
+    color: var(--on-navy-2);
+  }
+</style>

@@ -1,0 +1,73 @@
+/*
+  Design tokens from the "Portfolio development handoff" doc.
+  The values are fixed by the frozen design: change them only with a new design decision.
+*/
+:root {
+  /* Colour */
+  --cream: #f5f3ee;
+  --grid-line: rgba(30, 34, 53, 0.06);
+  --surface: #fffdf9;
+  --sand: #ece8df;
+  --navy: #1e2235;
+  --navy-2: #262b42;
+  --ink-2: #3a3f55;
+  --ink-3: #565b70;
+  --ink-dd: #2b3048;
+  --on-navy: #d9dbe3;
+  --on-navy-2: #b9bccb;
+  --orange: #ff5a1f;
+  --orange-hover: #ff6f3a;
+  --orange-text: #c2410c;
+  --orange-on-navy: #ff8a5c;
+  --orange-tint: #ffe3d6;
+  --green: #1fa971;
+  --green-text: #138a5b;
+  --green-tint: #e3f3e8;
+  --border-1: rgba(30, 34, 53, 0.14);
+  --border-2: rgba(30, 34, 53, 0.18);
+  --border-input: rgba(30, 34, 53, 0.22);
+  --input-bg: #ffffff;
+  --placeholder: #8a8fa3;
+
+  /* Timeline phase chips */
+  --phase-education: #e4e7f0;
+  --phase-marketing: #f3e6c9;
+  --phase-development: #dff0e2;
+  --phase-founder: #ffe3d6;
+
+  /* Type */
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --font-bn: 'Noto Sans Bengali', var(--font-sans);
+
+  /* Layout */
+  --content-max: 1240px;
+  --side-pad: 48px;
+  --rail-w: 72px;
+  --grid-size: 64px;
+
+  /* Radius */
+  --r-pill: 999px;
+  --r-xl: 24px;
+  --r-card: 20px;
+  --r-tl: 16px;
+  --r-inner: 12px;
+  --r-input: 10px;
+
+  /* Elevation */
+  --shadow-card: 0 22px 44px -26px rgba(30, 34, 53, 0.5);
+  --shadow-contact: 0 18px 36px -24px rgba(30, 34, 53, 0.5);
+  --shadow-form: 0 30px 60px -40px rgba(30, 34, 53, 0.45);
+  --shadow-frame: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+
+  /* Sticky header height on mobile, used for anchor offsets */
+  --mobile-header-h: 106px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --side-pad: 20px;
+    --grid-size: 32px;
+  }
+}

@@ -1,0 +1,65 @@
+---
+import ArticleRow from '../writing/ArticleRow.astro';
+import TextAction from '../ui/TextAction.astro';
+import { articles } from '../../data/content';
+import { links } from '../../data/site';
+---
+
+<section id="writing" class="wr" aria-labelledby="write-h">
+  <div class="wr__intro">
+    <p class="lab">Writing</p>
+    <h2 id="write-h" class="h2">Notes from my work</h2>
+    <p class="lede only-desktop">Plain-English articles on Shopify, store speed and how I got into this work.</p>
+    <TextAction href={links.blog} class="only-desktop">All articles</TextAction>
+  </div>
+  <ol class="wr__list">
+    {articles.map((a) => <ArticleRow article={a} />)}
+  </ol>
+  <TextAction href={links.blog} class="only-mobile wr__all">All articles</TextAction>
+</section>
+
+<style>
+  .wr {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 48px;
+  }
+
+  .wr__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .wr__list {
+    border-top: 1.5px solid var(--navy);
+  }
+
+  @media (max-width: 1000px) {
+    .wr {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .wr {
+      display: block;
+      margin-top: 48px;
+    }
+
+    .wr__intro {
+      gap: 10px;
+    }
+
+    .wr__list {
+      margin-top: 20px;
+    }
+
+    .wr :global(.wr__all) {
+      margin-top: 6px;
+    }
+  }
+</style>

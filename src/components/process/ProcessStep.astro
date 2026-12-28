@@ -1,0 +1,93 @@
+---
+import Copy from '../ui/Copy.astro';
+import type { ProcessStepData } from '../../data/content';
+
+interface Props {
+  step: ProcessStepData;
+  position: 'first' | 'middle' | 'last';
+}
+
+const { step, position } = Astro.props;
+---
+
+<li class:list={['ps', `ps--${position}`]}>
+  <div class="ps__marker" aria-hidden="true">
+    <span class="ps__dot"></span>
+    <span class="ps__line"></span>
+  </div>
+  <h3 class="ps__title serif">{step.title}</h3>
+  <p class="ps__body"><Copy text={step.body} /></p>
+</li>
+
+<style>
+  .ps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ps__marker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ps__dot {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--cream);
+  }
+
+  .ps--first .ps__dot {
+    background: var(--orange);
+  }
+
+  .ps--last .ps__dot {
+    background: var(--green);
+  }
+
+  .ps__line {
+    flex: 1;
+    height: 1.5px;
+    background: rgba(245, 243, 238, 0.25);
+  }
+
+  .ps__title {
+    font-size: 32px;
+    line-height: 1;
+  }
+
+  .ps__body {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--on-navy);
+  }
+
+  @media (max-width: 640px) {
+    .ps {
+      position: relative;
+      gap: 4px;
+    }
+
+    .ps__marker {
+      position: absolute;
+      top: 6px;
+      left: -28px;
+    }
+
+    .ps__line {
+      display: none;
+    }
+
+    .ps__title {
+      font-size: 26px;
+    }
+
+    .ps__body {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  }
+</style>

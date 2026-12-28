@@ -1,0 +1,34 @@
+---
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import { links } from '../../data/site';
+---
+
+<div class="mab only-mobile">
+  <Button href={links.whatsapp} variant="outline" class="mab__btn">
+    <Icon name="whatsapp" size={18} strokeWidth={2} color="var(--green)" />
+    WhatsApp
+  </Button>
+  <Button href="#contact" class="mab__btn">Start a project</Button>
+</div>
+
+<style>
+  .mab {
+    position: sticky;
+    bottom: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 8px;
+    padding: 10px 12px calc(14px + env(safe-area-inset-bottom));
+    background: rgba(245, 243, 238, 0.96);
+    border-top: 1px solid var(--border-1);
+  }
+
+  .mab :global(.mab__btn) {
+    display: flex;
+    min-height: 48px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+</style>

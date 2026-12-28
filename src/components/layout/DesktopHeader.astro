@@ -1,0 +1,59 @@
+---
+import Wordmark from './Wordmark.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import { links, nav } from '../../data/site';
+---
+
+<header class="dh only-desktop">
+  <Wordmark href="#top" />
+  <nav class="dh__nav" aria-label="Primary">
+    {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+  </nav>
+  <div class="dh__actions">
+    <a href={links.cv} class="dh__cv" download>
+      <Icon name="download" size={16} strokeWidth={2} />
+      CV
+    </a>
+    <Button href="#contact" size="header">Start a project</Button>
+  </div>
+</header>
+
+<style>
+  .dh {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding: 24px 0;
+  }
+
+  .dh__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 30px;
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+
+  .dh__nav a {
+    padding: 12px 0;
+  }
+
+  .dh__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dh__cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 6px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+</style>

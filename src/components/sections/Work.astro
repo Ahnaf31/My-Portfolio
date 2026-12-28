@@ -1,0 +1,148 @@
+---
+import CtaCard from '../work/CtaCard.astro';
+import FeaturedProjectCard from '../work/FeaturedProjectCard.astro';
+import ProjectCard from '../work/ProjectCard.astro';
+import Tag from '../ui/Tag.astro';
+import { categoryTags, featured, grid } from '../../data/projects';
+
+const total = featured.length + grid.length;
+---
+
+<section id="work" class="work" aria-labelledby="work-h">
+  <div class="work__head">
+    <div>
+      <p class="lab work__eyebrow">Selected work · {total} projects</p>
+      <h2 id="work-h" class="h2">Things I’ve built</h2>
+    </div>
+    <div class="work__intro">
+      <p class="lede">Business systems for clients in Bangladesh, and Shopify and WordPress work for brands abroad.</p>
+      <div class="work__tags">
+        {categoryTags.map((t) => <Tag variant={t.accent ? 'accent' : 'neutral'}>{t.label}</Tag>)}
+      </div>
+    </div>
+  </div>
+
+  <div class="work__featured">
+    {featured.map((p) => <FeaturedProjectCard project={p} />)}
+  </div>
+
+  <div class="work__more-head">
+    <h3 class="serif">Online stores &amp; websites</h3>
+    <p>Client stores in the US and Ireland, plus my own blog</p>
+  </div>
+  <ul class="work__grid">
+    {grid.map((p) => <ProjectCard project={p} />)}
+    <CtaCard />
+  </ul>
+</section>
+
+<style>
+  .work__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 48px;
+    margin-bottom: 44px;
+  }
+
+  .work__eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .work__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 460px;
+  }
+
+  .work__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .work__featured {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .work__more-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 88px 0 28px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(30, 34, 53, 0.2);
+  }
+
+  .work__more-head h3 {
+    font-size: 44px;
+    line-height: 1;
+  }
+
+  .work__more-head p {
+    font-size: 16px;
+    color: var(--ink-2);
+  }
+
+  .work__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .work__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .work__head {
+      display: block;
+      margin-bottom: 26px;
+    }
+
+    .work__eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .work__intro {
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .work__tags {
+      gap: 6px;
+    }
+
+    .work__featured {
+      gap: 20px;
+    }
+
+    .work__more-head {
+      display: block;
+      margin: 44px 0 18px;
+      padding-top: 22px;
+    }
+
+    .work__more-head h3 {
+      margin-bottom: 6px;
+      font-size: 34px;
+    }
+
+    .work__more-head p {
+      font-size: 14px;
+    }
+
+    .work__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+  }
+</style>

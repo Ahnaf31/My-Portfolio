@@ -1,0 +1,167 @@
+---
+import InquiryForm from '../contact/InquiryForm.astro';
+import PrimaryContactCard from '../contact/PrimaryContactCard.astro';
+import SecondaryContactLink from '../contact/SecondaryContactLink.astro';
+import DhakaClock from '../ui/DhakaClock.astro';
+import { links, person } from '../../data/site';
+---
+
+<section id="contact" class="ct" aria-labelledby="contact-h">
+  <div class="ct__head">
+    <a href="#inquiry" class="ct__start only-desktop"><span>Start a<br />project <span aria-hidden="true">↓</span></span></a>
+    <h2 id="contact-h" class="ct__title serif">Let’s build your <em>next project.</em></h2>
+  </div>
+
+  <div class="ct__grid">
+    <div>
+      <p class="ct__intro">
+        <span class="only-desktop">I work with clients in Bangladesh and abroad, in English or Bangla.</span>
+        <span class="only-mobile">In English or Bangla.</span>{' '}
+        It’s <DhakaClock /> in Dhaka right now (GMT+6).
+      </p>
+      <div class="ct__cards">
+        <PrimaryContactCard href={links.email} icon="email" value={person.email}>
+          <span class="only-desktop">Email · best for international clients and detailed briefs</span>
+          <span class="only-mobile">Email · best for international clients</span>
+        </PrimaryContactCard>
+        <PrimaryContactCard href={links.whatsapp} icon="whatsapp" value={person.phoneDisplay} variant="whatsapp">
+          <span class="only-desktop">WhatsApp · quickest for clients in Bangladesh, in</span>
+          <span class="only-mobile">WhatsApp · quickest in Bangladesh,</span>{' '}
+          <span class="bn" lang="bn">বাংলা</span> or English
+        </PrimaryContactCard>
+
+        <p class="lab ct__other">Other ways to reach me</p>
+        <ul class="ct__links">
+          <SecondaryContactLink href={person.phoneHref} icon="phone" label="Phone · Dhaka hours" value={person.phoneDisplay} />
+          <SecondaryContactLink href={links.linkedin} icon="linkedin" label="LinkedIn" value={person.name} />
+          <SecondaryContactLink href={links.github} icon="github" label="GitHub" value="ahnaf31" />
+          <SecondaryContactLink href={links.cv} icon="download" label="CV · PDF" value="Download my CV" variant="cv" download />
+        </ul>
+      </div>
+    </div>
+
+    <InquiryForm />
+  </div>
+</section>
+
+<style>
+  .ct {
+    padding-top: 96px;
+  }
+
+  .ct__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px 48px;
+    margin-bottom: 56px;
+  }
+
+  .ct__start {
+    display: flex;
+    flex: none;
+    width: 168px;
+    height: 168px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 3px solid var(--navy);
+    background: var(--orange);
+    text-align: center;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--navy);
+    transition: background-color 0.2s ease;
+  }
+
+  .ct__start:hover {
+    background: var(--orange-hover);
+  }
+
+  .ct__title {
+    flex: 1 1 520px;
+    font-size: clamp(64px, 8.4vw, 124px);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+  }
+
+  .ct__title em {
+    color: var(--orange-text);
+  }
+
+  .ct__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+    gap: 64px;
+  }
+
+  .ct__intro {
+    margin-bottom: 24px;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .ct__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ct__other {
+    margin: 14px 0 2px;
+  }
+
+  .ct__links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (max-width: 1000px) {
+    .ct__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ct {
+      padding-top: 56px;
+    }
+
+    .ct__head {
+      margin-bottom: 0;
+    }
+
+    .ct__title {
+      flex-basis: auto;
+      font-size: 60px;
+    }
+
+    .ct__grid {
+      display: block;
+    }
+
+    .ct__intro {
+      margin: 16px 0 20px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .ct__cards {
+      gap: 10px;
+    }
+
+    .ct__other {
+      margin: 10px 0 0;
+    }
+
+    .ct__links {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+import Button from '../ui/Button.astro';
+import { links } from '../../data/site';
+---
+
+<li class="cta">
+  <span class="cta__label mono only-desktop">Your project next?</span>
+  <div>
+    <p class="cta__title serif">Need a store, website or system like these?</p>
+    <p class="cta__text">Tell me what you’re building. I’ll reply within one working day.</p>
+  </div>
+  <div class="cta__actions">
+    <Button href="#contact" variant="navy">Start a project</Button>
+    <Button href={links.whatsapp} variant="outline" class="only-desktop">WhatsApp</Button>
+  </div>
+</li>
+
+<style>
+  .cta {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px;
+    border-radius: var(--r-card);
+    background: var(--orange);
+    color: var(--navy);
+  }
+
+  .cta__label {
+    font-size: 13px;
+  }
+
+  .cta__title {
+    margin-bottom: 14px;
+    font-size: 40px;
+    line-height: 1.02;
+  }
+
+  .cta__text {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 640px) {
+    .cta {
+      gap: 14px;
+      padding: 24px 22px;
+    }
+
+    .cta__title {
+      font-size: 32px;
+    }
+
+    .cta__text {
+      font-size: 15px;
+    }
+
+    .cta__actions {
+      flex-direction: column;
+    }
+  }
+</style>

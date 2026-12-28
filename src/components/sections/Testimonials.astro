@@ -1,0 +1,63 @@
+---
+/**
+ * Hidden until at least two genuine, approved quotes are added to `testimonials` in
+ * src/data/content.ts. Slot: between Work and Services. Cards stack on mobile.
+ */
+import TestimonialCard from '../testimonials/TestimonialCard.astro';
+import { testimonials } from '../../data/content';
+
+const [lead, ...rest] = testimonials;
+const show = testimonials.length >= 2;
+---
+
+{
+  show && lead && (
+    <section class="tm" aria-labelledby="tm-h">
+      <h2 id="tm-h" class="h2">What clients say</h2>
+      <div class="tm__grid">
+        <TestimonialCard {...lead} size="large" />
+        <div class="tm__rest">
+          {rest.map((t) => (
+            <TestimonialCard {...t} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .tm {
+    margin-top: 120px;
+  }
+
+  .tm__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .tm__rest {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  @media (max-width: 1000px) {
+    .tm__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .tm {
+      margin-top: 56px;
+    }
+
+    .tm__grid {
+      gap: 16px;
+      margin-top: 22px;
+    }
+  }
+</style>
