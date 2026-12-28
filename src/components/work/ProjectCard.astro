@@ -1,0 +1,165 @@
+---
+import { Picture } from 'astro:assets';
+import BrowserFrame from '../ui/BrowserFrame.astro';
+import ConceptMockup from '../ui/ConceptMockup.astro';
+import Tag from '../ui/Tag.astro';
+import TextAction from '../ui/TextAction.astro';
+import type { GridProject } from '../../data/projects';
+
+interface Props {
+  project: GridProject;
+}
+
+const { project: p } = Astro.props;
+---
+
+<li class="pcard lift">
+  <div class="pcard__top" style={`background: ${p.tint}`}>
+    <BrowserFrame url={p.host} size="card">
+      {
+        p.image ? (
+          <Picture
+            src={p.image}
+            alt={`Homepage of the ${p.name} website`}
+            formats={['avif', 'webp']}
+            widths={[360, 560, 720, 1080]}
+            sizes="(max-width: 640px) calc(100vw - 70px), (max-width: 1000px) calc(50vw - 100px), 340px"
+            class="pcard__img"
+            loading="lazy"
+          />
+        ) : (
+          p.mockup && (
+            <div aria-hidden="true">
+              <ConceptMockup kind={p.mockup} />
+              <p class="pcard__cap mono">Concept mockup, not a screenshot</p>
+            </div>
+          )
+        )
+      }
+    </BrowserFrame>
+  </div>
+  <div class="pcard__body">
+    <div class="pcard__tags">
+      <Tag>{p.category}</Tag>
+      <Tag variant="outline">{p.place}</Tag>
+    </div>
+    <h4 class="pcard__title serif">{p.name}</h4>
+    <p class="pcard__desc">{p.outcome}</p>
+    <p class="pcard__meta mono">{p.role} · {p.stack}</p>
+    <div class="pcard__action">
+      {
+        p.url ? (
+          <TextAction href={p.url}>Visit website</TextAction>
+        ) : (
+          <TextAction href="#contact">Ask about this project</TextAction>
+        )
+      }
+    </div>
+  </div>
+</li>
+
+<style>
+  .pcard {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--r-card);
+    background: var(--surface);
+    border: 1px solid var(--border-1);
+  }
+
+  .pcard__top {
+    padding: 20px 20px 0;
+  }
+
+  .pcard__top :global(.pcard__img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .pcard__cap {
+    padding: 7px 12px;
+    background: var(--cream);
+    border-top: 1px solid rgba(30, 34, 53, 0.1);
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+
+  .pcard__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 24px 24px;
+  }
+
+  .pcard__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pcard__title {
+    margin-top: 4px;
+    font-size: 32px;
+    line-height: 1.05;
+  }
+
+  .pcard__desc {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .pcard__meta {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+
+  .pcard__action {
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .pcard__top {
+      padding: 14px 14px 0;
+    }
+
+    .pcard__top :global(.pcard__img) {
+      aspect-ratio: 16 / 9;
+    }
+
+    .pcard__cap {
+      padding: 6px 10px;
+      font-size: 10px;
+    }
+
+    .pcard__body {
+      gap: 8px;
+      padding: 18px 18px 14px;
+    }
+
+    .pcard__title {
+      margin-top: 2px;
+      font-size: 30px;
+    }
+
+    .pcard__desc {
+      line-height: 1.5;
+    }
+
+    .pcard__meta {
+      font-size: 11px;
+    }
+
+    .pcard__action {
+      padding-top: 0;
+    }
+  }
+</style>

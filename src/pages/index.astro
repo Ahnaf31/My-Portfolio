@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DesktopHeader from '../components/layout/DesktopHeader.astro';
+import Footer from '../components/layout/Footer.astro';
+import MobileActionBar from '../components/layout/MobileActionBar.astro';
+import MobileHeader from '../components/layout/MobileHeader.astro';
+import ProgressRail from '../components/layout/ProgressRail.astro';
+import PathSegment from '../components/ui/PathSegment.astro';
+import AtAGlance from '../components/sections/AtAGlance.astro';
+import Contact from '../components/sections/Contact.astro';
+import Hero from '../components/sections/Hero.astro';
+import Journey from '../components/sections/Journey.astro';
+import Process from '../components/sections/Process.astro';
+import Services from '../components/sections/Services.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import Work from '../components/sections/Work.astro';
+import Writing from '../components/sections/Writing.astro';
+---
+
+<BaseLayout>
+  <div id="top" class="page">
+    <ProgressRail />
+    <div class="page__main">
+      <MobileHeader />
+      <div class="wrap">
+        <DesktopHeader />
+        <main id="content" tabindex="-1">
+          <Hero />
+          <AtAGlance />
+
+          <PathSegment
+            id="A"
+            height={140}
+            d="M40 0 C40 80 300 40 420 90 C480 115 500 125 500 140"
+            startDot
+            mobile={{ d: 'M8 0 C8 40 175 20 175 72', height: 72, dot: true }}
+          />
+          <Work />
+          <Testimonials />
+
+          <PathSegment
+            id="B"
+            height={220}
+            d="M500 0 C500 70 900 40 900 110 C900 180 120 150 120 220"
+            mobile={{ d: 'M175 0 C175 36 8 24 8 64', height: 64, dashed: true }}
+          />
+          <Services />
+
+          <Journey />
+
+          <PathSegment id="D" height={220} d="M146 0 C146 80 860 40 860 120 C860 180 600 170 600 220" />
+          <Writing />
+
+          <PathSegment id="E" height={160} d="M600 0 C600 60 500 80 500 120 L500 160" />
+          <Process />
+
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+      <MobileActionBar />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/scroll-progress';
+</script>
+
+<style>
+  .page {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  .page__main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

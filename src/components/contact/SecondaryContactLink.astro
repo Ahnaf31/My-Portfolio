@@ -1,0 +1,72 @@
+---
+import Icon, { type IconName } from '../ui/Icon.astro';
+import { linkAttrs } from '../../lib/links';
+
+interface Props {
+  href: string;
+  icon: IconName;
+  label: string;
+  value: string;
+  variant?: 'default' | 'cv';
+  download?: boolean;
+}
+
+const { href, icon, label, value, variant = 'default', download = false } = Astro.props;
+---
+
+<li>
+  <a href={href} class:list={['sc', `sc--${variant}`]} {...linkAttrs(href)} download={download || undefined}>
+    <Icon name={icon} size={20} />
+    <span>
+      <span class="sc__label">{label}</span>
+      <span class="sc__value">{value}</span>
+    </span>
+  </a>
+</li>
+
+<style>
+  .sc {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding: 10px 16px;
+    border-radius: var(--r-inner);
+    background: var(--surface);
+    border: 1px solid var(--border-1);
+    transition: border-color 0.2s ease;
+  }
+
+  .sc:hover {
+    border-color: var(--navy);
+  }
+
+  .sc--cv {
+    background: var(--orange-tint);
+    border-color: rgba(194, 65, 12, 0.3);
+  }
+
+  .sc :global(svg) {
+    flex: none;
+  }
+
+  .sc__label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+
+  .sc__value {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 640px) {
+    .sc {
+      min-height: 56px;
+      padding: 8px 14px;
+    }
+  }
+</style>

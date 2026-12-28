@@ -1,0 +1,117 @@
+---
+interface Props {
+  /** Text in the URL pill */
+  url: string;
+  /** featured = large frame on the navy panel; card = smaller frame with open bottom in project cards */
+  size?: 'featured' | 'card';
+  /** Hide from assistive tech (concept mockups) */
+  decorative?: boolean;
+  class?: string;
+}
+
+const { url, size = 'featured', decorative = false, class: className } = Astro.props;
+---
+
+<div class:list={['bw', `bw--${size}`, className]} aria-hidden={decorative ? 'true' : undefined}>
+  <div class="bw__bar">
+    <i></i><i></i><i></i>
+    <span class="bw__url">{url}</span>
+  </div>
+  <slot />
+</div>
+
+<style>
+  .bw {
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .bw--featured {
+    box-shadow: var(--shadow-frame);
+  }
+
+  .bw--card {
+    border-radius: 10px 10px 0 0;
+  }
+
+  .bw__bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 12px;
+    background: #e7e3da;
+  }
+
+  .bw--card .bw__bar {
+    height: 24px;
+  }
+
+  .bw__bar i {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #c9c4b8;
+  }
+
+  .bw__url {
+    flex: 1;
+    max-width: 240px;
+    height: 18px;
+    margin-left: 10px;
+    padding: 0 10px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 18px;
+    white-space: nowrap;
+    color: var(--ink-3);
+  }
+
+  .bw--card .bw__url {
+    height: 14px;
+    font-size: 9px;
+    line-height: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .bw {
+      border-radius: 10px;
+    }
+
+    .bw--card {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .bw--featured {
+      box-shadow: none;
+    }
+
+    .bw__bar,
+    .bw--card .bw__bar {
+      gap: 5px;
+      height: 22px;
+      padding: 0 10px;
+    }
+
+    .bw__bar i {
+      width: 7px;
+      height: 7px;
+    }
+
+    .bw__url,
+    .bw--card .bw__url {
+      max-width: none;
+      height: 13px;
+      margin-left: 8px;
+      padding: 0 8px;
+      border-radius: 7px;
+      font-size: 8px;
+      line-height: 13px;
+    }
+  }
+</style>

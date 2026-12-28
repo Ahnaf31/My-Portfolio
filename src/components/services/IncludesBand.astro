@@ -1,0 +1,83 @@
+---
+import Icon from '../ui/Icon.astro';
+import { includes } from '../../data/site';
+---
+
+<div class="inc">
+  <p class="inc__title serif">Every project includes</p>
+  <ul class="inc__list">
+    {
+      includes.map((item) => (
+        <li>
+          <Icon name="tick" size={18} strokeWidth={2.4} color="var(--orange-text)" class="inc__tick" />
+          {item}
+        </li>
+      ))
+    }
+    <li>
+      <Icon name="tick" size={18} strokeWidth={2.4} color="var(--orange-text)" class="inc__tick" />
+      <span>Help in English or <span class="bn" lang="bn">বাংলা</span></span>
+    </li>
+  </ul>
+</div>
+
+<style>
+  .inc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 40px;
+    margin-top: 36px;
+    padding: 28px 32px;
+    border-radius: var(--r-card);
+    background: var(--sand);
+  }
+
+  .inc__title {
+    flex: 1 1 240px;
+    font-size: 30px;
+    line-height: 1.1;
+  }
+
+  .inc__list {
+    display: flex;
+    flex: 3 1 560px;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    font-size: 16px;
+  }
+
+  .inc__list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .inc__list :global(.inc__tick) {
+    flex: none;
+  }
+
+  @media (max-width: 640px) {
+    .inc {
+      display: block;
+      margin-top: 22px;
+      padding: 20px;
+    }
+
+    .inc__title {
+      margin-bottom: 12px;
+      font-size: 26px;
+    }
+
+    .inc__list {
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .inc__list :global(.inc__tick) {
+      width: 16px;
+      height: 16px;
+    }
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import Stat from '../ui/Stat.astro';
+import { stats } from '../../data/site';
+
+const employers = ['Aggressive ROI', 'Scopioe', 'Madeshipped'];
+---
+
+<section class="glance" aria-label="At a glance">
+  <ul class="glance__stats">
+    {stats.map((s) => <Stat value={s.value} caption={s.caption} />)}
+  </ul>
+  <div class="glance__worked">
+    <p class="lab">Where I’ve worked</p>
+    <ul class="glance__list serif">
+      <li>
+        Coalition Technologies <span class="glance__note">US agency, remote</span>
+      </li>
+      {employers.map((e) => <li>{e}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .glance {
+    margin-top: 72px;
+    padding: 36px 0;
+    border-top: 1.5px solid var(--navy);
+    border-bottom: 1px solid rgba(30, 34, 53, 0.2);
+  }
+
+  .glance__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .glance__worked {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 36px;
+    margin-top: 32px;
+  }
+
+  .glance__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px 36px;
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .glance__note {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 1000px) {
+    .glance__stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .glance {
+      margin-top: 40px;
+      padding: 24px 0 0;
+      border-bottom: 0;
+    }
+
+    .glance__stats {
+      gap: 22px 16px;
+    }
+
+    .glance__worked {
+      display: block;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-2);
+    }
+
+    .glance__worked .lab {
+      margin-bottom: 8px;
+    }
+
+    .glance__list {
+      display: block;
+      font-size: 22px;
+      line-height: 1.35;
+    }
+
+    .glance__list li {
+      display: inline;
+    }
+
+    .glance__list li + li::before {
+      content: ' · ';
+    }
+
+    .glance__note {
+      font-size: 12px;
+    }
+  }
+</style>

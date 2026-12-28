@@ -1,0 +1,101 @@
+---
+import type { Service } from '../../data/content';
+
+interface Props {
+  service: Service;
+  index: number;
+}
+
+const { service, index } = Astro.props;
+---
+
+<li class="svc-row">
+  <div class="svc-row__title">
+    <span class="svc-row__dot" data-svc-dot={index} aria-hidden="true"></span>
+    <h3 class="serif">{service.title}</h3>
+  </div>
+  <div class="svc-row__text">
+    <p class="svc-row__desc">{service.description.full}</p>
+    <p class="svc-row__keys mono">{service.keywords}</p>
+  </div>
+  <div class="svc-row__for">
+    <p class="lab">Good for</p>
+    <p>{service.goodFor}</p>
+  </div>
+</li>
+
+<style>
+  .svc-row {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+    align-items: start;
+    gap: 40px;
+    padding: 34px 0;
+    border-bottom: 1px solid var(--border-2);
+  }
+
+  .svc-row__title {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .svc-row__title h3 {
+    font-size: 40px;
+    line-height: 1.02;
+  }
+
+  /* Filled by default; scroll-progress.ts empties it until the line passes */
+  .svc-row__dot {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 12px;
+    border-radius: 50%;
+    border: 3px solid var(--navy);
+    background: var(--navy);
+    transition: background-color 0.2s ease;
+  }
+
+  :global(.js-progress) .svc-row__dot:not(.is-on) {
+    background: var(--cream);
+  }
+
+  .svc-row__text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .svc-row__desc {
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  .svc-row__keys {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+
+  .svc-row__for {
+    padding: 16px 18px;
+    border-radius: var(--r-inner);
+    background: var(--surface);
+    border: 1px solid rgba(30, 34, 53, 0.12);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .svc-row__for .lab {
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+
+  @media (max-width: 1000px) {
+    .svc-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+</style>

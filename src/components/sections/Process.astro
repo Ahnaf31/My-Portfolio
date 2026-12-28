@@ -1,0 +1,92 @@
+---
+import ProcessStep from '../process/ProcessStep.astro';
+import { processSteps } from '../../data/content';
+
+const position = (i: number) => (i === 0 ? 'first' : i === processSteps.length - 1 ? 'last' : 'middle');
+---
+
+<section class="proc" aria-labelledby="proc-h">
+  <div class="proc__head">
+    <h2 id="proc-h" class="serif">How a project runs</h2>
+    <p class="only-desktop">The same five steps for a school system in Kishoreganj or a Shopify store in London.</p>
+  </div>
+  <ol class="proc__steps">
+    {processSteps.map((s, i) => <ProcessStep step={s} position={position(i)} />)}
+  </ol>
+</section>
+
+<style>
+  .proc {
+    padding: 52px 48px;
+    border-radius: var(--r-xl);
+    background: var(--navy);
+    color: var(--cream);
+  }
+
+  .proc__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 40px;
+    margin-bottom: 40px;
+  }
+
+  .proc__head h2 {
+    font-size: 56px;
+    line-height: 1;
+  }
+
+  .proc__head p {
+    max-width: 420px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--on-navy);
+  }
+
+  .proc__steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 1000px) {
+    .proc__steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .proc {
+      margin-top: 48px;
+      padding: 28px 22px;
+      border-radius: var(--r-card);
+    }
+
+    .proc__head {
+      margin-bottom: 20px;
+    }
+
+    .proc__head h2 {
+      font-size: 40px;
+    }
+
+    .proc__steps {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-left: 28px;
+    }
+
+    .proc__steps::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 6px;
+      width: 1.5px;
+      background: rgba(245, 243, 238, 0.3);
+    }
+  }
+</style>

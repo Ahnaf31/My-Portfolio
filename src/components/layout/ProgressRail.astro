@@ -1,0 +1,118 @@
+---
+/** Desktop-only left rail (hidden at 1000 px and below). Driven by src/scripts/scroll-progress.ts. */
+import Icon from '../ui/Icon.astro';
+import { links } from '../../data/site';
+---
+
+<aside class="rail" aria-label="Page progress">
+  <div class="rail__inner">
+    <a href="#top" class="rail__top">Back to top</a>
+    <div class="rail__progress">
+      <span class="rail__label" data-rail-label>now</span>
+      <div class="rail__track">
+        <div class="rail__fill" data-rail-fill></div>
+      </div>
+      <span class="rail__year" data-rail-year aria-live="off">Today</span>
+    </div>
+    <div class="rail__social">
+      <a href={links.whatsapp} aria-label="WhatsApp" target="_blank" rel="noopener">
+        <Icon name="whatsapp-full" size={21} />
+      </a>
+      <a href={links.github} aria-label="GitHub" target="_blank" rel="noopener">
+        <Icon name="github" size={21} />
+      </a>
+      <a href={links.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener">
+        <Icon name="linkedin" size={21} />
+      </a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .rail {
+    flex: 0 0 var(--rail-w);
+    border-right: 1px solid var(--border-1);
+  }
+
+  .rail__inner {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: min(100vh, 760px);
+    padding: 28px 0;
+  }
+
+  .rail__top,
+  .rail__year {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-mono);
+  }
+
+  .rail__top {
+    padding: 0 12px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  .rail__progress {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .rail__label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+
+  .rail__track {
+    position: relative;
+    width: 3px;
+    height: 240px;
+    border-radius: 2px;
+    background: var(--border-1);
+  }
+
+  .rail__fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    border-radius: 2px;
+    background: var(--orange);
+    transition: height 0.15s linear;
+  }
+
+  .rail__year {
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .rail__social {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .rail__social a {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media (max-width: 1000px) {
+    .rail {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,167 @@
+---
+import Copy from '../ui/Copy.astro';
+import type { TimelineEntry } from '../../data/content';
+
+interface Props {
+  entry: TimelineEntry;
+  index: number;
+  latest?: boolean;
+}
+
+const { entry, index, latest = false } = Astro.props;
+const phaseVar = `var(--phase-${entry.phase.toLowerCase()})`;
+---
+
+<li class:list={['tl', latest && 'tl--latest']} data-tl-item={index} data-year={entry.year}>
+  <div class="tl__year mono">{entry.year}</div>
+  <div class="tl__dotcol" aria-hidden="true"><span class="tl__dot"></span></div>
+  <div class="tl__card">
+    <h3 class="tl__title">{entry.title}</h3>
+    <span class="tl__phase" style={`background: ${phaseVar}`}>{entry.phase}</span>
+    <p class="tl__body"><Copy text={entry.body} /></p>
+  </div>
+</li>
+
+<style>
+  .tl {
+    display: grid;
+    grid-template-columns: 150px 64px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .tl__year {
+    padding-top: 22px;
+    text-align: right;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    transition: color 0.2s ease;
+  }
+
+  .tl__dotcol {
+    display: flex;
+    justify-content: center;
+    padding-top: 28px;
+  }
+
+  .tl__dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid var(--navy);
+    background: var(--navy);
+    box-shadow: 0 0 0 5px var(--cream);
+    transition: background-color 0.2s ease;
+  }
+
+  .tl--latest .tl__dot {
+    background: var(--orange);
+  }
+
+  .tl__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 20px;
+    padding: 20px 26px;
+    border-radius: var(--r-tl);
+    background: rgba(255, 253, 249, 0.7);
+    border: 1px solid rgba(30, 34, 53, 0.12);
+  }
+
+  .tl--latest .tl__card {
+    background: var(--surface);
+  }
+
+  .tl__title {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .tl__phase {
+    display: inline-flex;
+    align-self: start;
+    justify-self: end;
+    align-items: center;
+    min-height: 26px;
+    padding: 0 10px;
+    border-radius: var(--r-pill);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .tl__body {
+    grid-column: 1 / -1;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  /* Scroll-driven states (desktop only): dots and years fill as the line passes */
+  @media (min-width: 641px) {
+    :global(.js-progress) .tl:not(.is-on) .tl__year {
+      color: #6b7085;
+    }
+
+    :global(.js-progress) .tl:not(.is-on) .tl__dot {
+      background: var(--cream);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .tl {
+      position: relative;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0 10px;
+      padding-bottom: 22px;
+    }
+
+    .tl__year {
+      padding-top: 0;
+      text-align: left;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .tl__dotcol {
+      position: absolute;
+      top: 3px;
+      left: -30px;
+      padding: 0;
+    }
+
+    .tl__dot {
+      width: 16px;
+      height: 16px;
+      box-shadow: 0 0 0 4px var(--cream);
+    }
+
+    .tl__card {
+      display: contents;
+    }
+
+    .tl__phase {
+      grid-column: 2;
+      grid-row: 1;
+      min-height: 22px;
+      padding: 0 8px;
+      font-size: 11px;
+    }
+
+    .tl__title {
+      grid-column: 1 / -1;
+      margin: 4px 0;
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .tl__body {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  }
+</style>

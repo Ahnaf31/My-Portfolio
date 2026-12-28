@@ -1,0 +1,66 @@
+---
+import DhakaClock from './DhakaClock.astro';
+
+interface Props {
+  /** Show the "GMT+6 · 14:05 now" line under the pill (desktop hero) */
+  withClock?: boolean;
+  class?: string;
+}
+
+const { withClock = false, class: className } = Astro.props;
+---
+
+<span class:list={['loc', className]}>
+  <span class="loc__pill">Dhaka, Bangladesh <span class="loc__arrow" aria-hidden="true">→</span> Worldwide</span>
+  {
+    withClock && (
+      <span class="loc__time">
+        GMT+6 · <DhakaClock /> now
+      </span>
+    )
+  }
+</span>
+
+<style>
+  .loc {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--navy);
+  }
+
+  .loc__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--r-pill);
+    background: var(--navy);
+    color: var(--cream);
+    white-space: nowrap;
+  }
+
+  .loc__arrow {
+    color: var(--orange-on-navy);
+  }
+
+  .loc__time {
+    padding-left: 14px;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 640px) {
+    .loc {
+      font-size: 12px;
+    }
+
+    .loc__pill {
+      gap: 6px;
+      padding: 6px 12px;
+    }
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import IncludesBand from '../services/IncludesBand.astro';
+import ServiceAccordionItem from '../services/ServiceAccordionItem.astro';
+import ServiceRow from '../services/ServiceRow.astro';
+import Copy from '../ui/Copy.astro';
+import { services } from '../../data/content';
+---
+
+<section id="services" class="svc" aria-labelledby="svc-h">
+  <div class="svc__head">
+    <div>
+      <p class="lab svc__eyebrow">Services</p>
+      <h2 id="svc-h" class="h2">What I can do for you</h2>
+    </div>
+    <p class="lede svc__intro">
+      <Copy
+        text={{
+          full: 'Five ways I help. If you’re not sure which one you need, describe the problem and I’ll suggest the right fit.',
+          short: 'Not sure which you need? Describe the problem and I’ll suggest the right fit.',
+        }}
+      />
+    </p>
+  </div>
+
+  <ol class="svc__rows only-desktop" data-svc-list>
+    {services.map((s, i) => <ServiceRow service={s} index={i} />)}
+  </ol>
+
+  <div class="svc__accordion only-mobile">
+    {services.map((s, i) => <ServiceAccordionItem service={s} index={i} open={i === 0} />)}
+    <p class="svc__hint">Tap a service to open it.</p>
+  </div>
+
+  <IncludesBand />
+</section>
+
+<style>
+  .svc__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 48px;
+    margin-bottom: 40px;
+  }
+
+  .svc__eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .svc__intro {
+    max-width: 420px;
+  }
+
+  .svc__rows {
+    border-top: 1.5px solid var(--navy);
+  }
+
+  .svc__accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .svc__hint {
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 640px) {
+    .svc__head {
+      display: block;
+      margin-bottom: 22px;
+    }
+
+    .svc__eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .svc__intro {
+      margin-top: 14px;
+    }
+  }
+</style>
